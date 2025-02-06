@@ -91,14 +91,41 @@ public class MyArrayList<T> {
     public boolean isEmpty() {
         return size == 0;
     }
+
+    public void clear() {
+        for (int i = 0; i < size; i++) {
+            data[i] = null;
+        }
+        size = 0;
+    }
+
     private void ensureCapacity() {
         if (size == data.length) {
+            // double the array size when full
             Object[] bigger = new Object[data.length * 2];
-            for (int i = 0; i < size; i++) { bigger[i] = data[i]; }
+            for (int i = 0; i < size; i++) {
+                bigger[i] = data[i];
+            }
             data = bigger;
         }
     }
+
     private void checkIndex(int index) {
-        if (index < 0 || index >= size) { throw new IndexOutOfBoundsException(); }
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder("[");
+        for (int i = 0; i < size; i++) {
+            sb.append(data[i]);
+            if (i < size - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
     }
 }
