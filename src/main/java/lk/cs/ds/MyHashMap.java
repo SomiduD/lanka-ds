@@ -121,6 +121,19 @@ public class MyHashMap<K, V> {
         }
         return null;
     }
+
+    public MyArrayList<K> keys() {
+        MyArrayList<K> result = new MyArrayList<>();
+        for (Entry<K, V> head : buckets) {
+            Entry<K, V> curr = head;
+            while (curr != null) {
+                result.add(curr.key);
+                curr = curr.next;
+            }
+        }
+        return result;
+    }
+
     public int size() {
         return size;
     }
