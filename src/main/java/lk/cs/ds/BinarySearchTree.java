@@ -57,6 +57,43 @@ public class BinarySearchTree<T extends Comparable<T>> {
         }
         return false;
     }
+
+    public boolean delete(T value) {
+        if (value == null) {
+            return false;
+        }
+        int before = size;
+        root = deleteRec(root, value);
+        return size < before;
+    }
+
+    private Node<T> deleteRec(Node<T> node, T value) {
+        if (node == null) {
+            return null;
+        }
+        int cmp = value.compareTo(node.value);
+        if (cmp < 0) {
+            node.left = deleteRec(node.left, value);
+        } else if (cmp > 0) {
+            node.right = deleteRec(node.right, value);
+        } else {
+            // found the node to delete
+            if (node.left == null) {
+                size--;
+                return node.right;
+            }
+            if (node.right == null) {
+                size--;
+                return node.left;
+            }
+            // 2 children case: replace with inorder successor (smallest in right subtree)
+            Node<T> successor = minNode(node.right);
+            node.value = successor.value;
+            node.right = deleteRec(node.right, successor.value);
+        }
+        return node;
+    }
+
     public T findMin() {
         if (root == null) {
             throw new IllegalStateException("Tree is empty");
