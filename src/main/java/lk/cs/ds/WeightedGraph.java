@@ -124,4 +124,89 @@ public class WeightedGraph<T> {
         }
         return order;
     }
+
+    public MyHashMap<T, Integer> dijkstra(T start) {
+        MyHashMap<T, Integer> dist = new MyHashMap<>();
+        if (!adj.containsKey(start)) {
+            return dist;
+        }
+        MyHashMap<T, Boolean> settled = new MyHashMap<>();
+        MinHeap<DistNode<T>> pq = new MinHeap<>();
+
+        dist.put(start, 0);
+        pq.insert(new DistNode<>(start, 0));
+
+        while (!pq.isEmpty()) {
+            DistNode<T> curr = pq.extractMin();
+            if (settled.containsKey(curr.vertex)) {
+                continue;
+            }
+            settled.put(curr.vertex, true);
+
+            MyArrayList<Edge<T>> edges = adj.get(curr.vertex);
+            for (int i = 0; i < edges.size(); i++) {
+                Edge<T> e = edges.get(i);
+                int newDist = curr.dist + e.weight;
+                int oldDist = dist.getOrDefault(e.to, Integer.MAX_VALUE);
+                if (newDist < oldDist) {
+                    dist.put(e.to, newDist);
+                    pq.insert(new DistNode<>(e.to, newDist));
+                }
+            }
+        }
+        return dist;
+    }
+
+    public MyArrayList<T> shortestPath(T start, T target) {
+        MyArrayList<T> path = new MyArrayList<>();
+        if (!adj.containsKey(start) || !adj.containsKey(target)) {
+            return path;
+        }
+        MyHashMap<T, Integer> dist = new MyHashMap<>();
+        MyHashMap<T, T> prev = new MyHashMap<>();
+        MyHashMap<T, Boolean> settled = new MyHashMap<>();
+        MinHeap<DistNode<T>> pq = new MinHeap<>();
+
+        dist.put(start, 0);
+        pq.insert(new DistNode<>(start, 0));
+
+        while (!pq.isEmpty()) {
+            DistNode<T> curr = pq.extractMin();
+            if (settled.containsKey(curr.vertex)) {
+                continue;
+            }
+            settled.put(curr.vertex, true);
+            if (curr.vertex.equals(target)) {
+                break;
+            }
+
+            MyArrayList<Edge<T>> edges = adj.get(curr.vertex);
+            for (int i = 0; i < edges.size(); i++) {
+                Edge<T> e = edges.get(i);
+                int newDist = curr.dist + e.weight;
+                int oldDist = dist.getOrDefault(e.to, Integer.MAX_VALUE);
+                if (newDist < oldDist) {
+                    dist.put(e.to, newDist);
+                    prev.put(e.to, curr.vertex);
+                    pq.insert(new DistNode<>(e.to, newDist));
+                }
+            }
+        }
+
+        if (!dist.containsKey(target)) {
+            return path;
+        }
+
+        // backtrack from target to start using a stack
+        MyStack<T> rev = new MyStack<>();
+        T step = target;
+        while (step != null) {
+            rev.push(step);
+            step = prev.get(step);
+        }
+        while (!rev.isEmpty()) {
+            path.add(rev.pop());
+        }
+        return path;
+    }
 }
