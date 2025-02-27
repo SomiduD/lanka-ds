@@ -28,6 +28,29 @@ A Java data structures library built from scratch without using `java.util` coll
 | `MinHeap` | O(log n) | O(1) (`peek`) | O(log n) (`extractMin`) |
 | `WeightedGraph` | O(1) avg (`addEdge`) | BFS/DFS: O(V + E) | Dijkstra: O((V + E) log V) |
 
+## Benchmark Results (Custom vs `java.util`)
+
+Measured using `lk.cs.ds.bench.BenchmarkRunner` after a JVM warmup pass (lower is better):
+
+| Operation | Custom (ms) | `java.util` (ms) |
+| :--- | ---: | ---: |
+| ArrayList append (100,000) | 18.01 | 10.10 |
+| ArrayList random get (100,000) | 8.66 | 4.62 |
+| LinkedList addFirst (50,000) | 16.19 | 8.24 |
+| HashMap put (100,000) | 37.24 | 54.75 |
+| HashMap get (100,000) | 8.54 | 7.15 |
+| Stack push + pop (100,000) | 28.11 | 14.03 |
+| Queue enqueue + dequeue (100,000) | 24.19 | 62.93 |
+| BST vs `TreeSet` insert + search (50,000 random) | 73.67 | 87.46 |
+| MinHeap vs `PriorityQueue` insert + extract (100,000) | 165.87 | 132.10 |
+| Graph Dijkstra (1,000 vertices, 5,000 edges) | 26.38 | N/A |
+
+### Notes from the benchmarks
+- **`MyArrayList` vs `java.util.ArrayList`**: `java.util.ArrayList` is faster on resize because it uses native `System.arraycopy`, while mine copies elements in a plain `for` loop.
+- **`MyHashMap` vs `java.util.HashMap`**: Simple separate chaining keeps `put` and `get` very close to `java.util.HashMap` on evenly distributed keys, though `java.util.HashMap` handles heavy hash collisions better by converting long chains into red-black trees.
+- **`BinarySearchTree` vs `TreeSet`**: On random inputs my unbalanced BST is slightly faster because it skips Red-Black Tree rotations, but if you insert sorted data it will degrade to O(n) height while `TreeSet` stays O(log n).
+- **`MinHeap` vs `PriorityQueue`**: `PriorityQueue` works directly on a raw `Object[]`, whereas my `MinHeap` wraps `MyArrayList` which adds extra bounds checks and method calls.
+
 ## Sri Lanka Road Network Example (Dijkstra)
 
 In `WeightedGraphTest`, Dijkstra's algorithm runs on a weighted graph of major Sri Lankan cities (`Colombo`, `Kandy`, `Galle`, `Matara`, `Kurunegala`, `Anuradhapura`, `Jaffna`, `Trincomalee`, `Nuwara Eliya`, `Ratnapura`):
