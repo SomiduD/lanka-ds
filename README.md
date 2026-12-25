@@ -65,6 +65,11 @@ Colombo -> Trincomalee: 289 km (via Kandy, faster than 311 km via Anuradhapura)
 
 Everything runs with just a JDK and the included JUnit 5 standalone console JAR (`lib/junit-platform-console-standalone-1.11.4.jar`).
 
+**Run the interactive CLI demo:**
+```powershell
+.\run-demo.ps1
+```
+
 **Run all 21 JUnit 5 tests:**
 ```powershell
 .\run-tests.ps1
@@ -90,7 +95,8 @@ Everything runs with just a JDK and the included JUnit 5 standalone console JAR 
 │   │   ├── BinarySearchTree.java
 │   │   ├── MinHeap.java
 │   │   ├── WeightedGraph.java
-│   │   └── bench/BenchmarkRunner.java
+│   │   ├── bench/BenchmarkRunner.java
+│   │   └── demo/DemoMain.java
 │   └── test/java/lk/cs/ds/
 │       ├── MyArrayListTest.java
 │       ├── MyLinkedListTest.java
@@ -99,6 +105,7 @@ Everything runs with just a JDK and the included JUnit 5 standalone console JAR 
 │       ├── BinarySearchTreeTest.java
 │       ├── MinHeapTest.java
 │       └── WeightedGraphTest.java
+├── run-demo.ps1
 ├── run-tests.ps1
 ├── run-bench.ps1
 └── README.md
